@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mex
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mexmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mex")
+  (:iri-base "https://itonami.cloud/ns/mex-market-entry-compliance#")
+
+  (class :mex-market-entry-compliance/StatuteCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mex-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mex-market-entry-compliance/entityId)
+    (:required [:mex-market-entry-compliance/entityId :mex-market-entry-compliance/iso3Code :mex-market-entry-compliance/statuteTitle :mex-market-entry-compliance/sourceUrl :mex-market-entry-compliance/retrievedAt :mex-market-entry-compliance/summaryText :mex-market-entry-compliance/rfcStatus])
+    (:invariant "Every StatuteCatalogEntry must have a non-null sourceUrl and a retrievedAt timestamp; summaryText must not contain claims beyond what the so")
+    (:meaning "Enforces that every statute catalog entry has a source URL that was actually fetched and read, with a summary stating only what the cited so"))
+
+  (class :mex-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mex-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mex-market-entry-compliance/entityId)
+    (:required [:mex-market-entry-compliance/entityId :mex-market-entry-compliance/iso3Code :mex-market-entry-compliance/category :mex-market-entry-compliance/entryName :mex-market-entry-compliance/sourceUrl :mex-market-entry-compliance/retrievedAt :mex-market-entry-compliance/summaryText])
+    (:invariant "Every CultureCatalogEntry must have a non-null sourceUrl and retrievedAt; entries not present in culture.facts/catalog must not exist in the")
+    (:meaning "Enforces the same provenance discipline as statute entries for culture catalog entries — no fabricated entries without spec-basis."))
+
+  (class :mex-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:mex-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mex-market-entry-compliance/entityId)
+    (:required [:mex-market-entry-compliance/entityId :mex-market-entry-compliance/phaseName :mex-market-entry-compliance/status :mex-market-entry-compliance/startedAt :mex-market-entry-compliance/completedAt :mex-market-entry-compliance/sequenceOrder])
+    (:invariant "If a GovernorCheck has isHardViolation=true and result=fail, no MarketEntryRegistry linked to it may have overallStatus=approved.")
+    (:meaning "Ensures that hard governor violations cannot be overridden by any human approver action."))
+
+  (class :mex-market-entry-compliance/GovernorCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:mex-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mex-market-entry-compliance/entityId)
+    (:required [:mex-market-entry-compliance/entityId :mex-market-entry-compliance/checkName :mex-market-entry-compliance/priorityOrder :mex-market-entry-compliance/isHardViolation :mex-market-entry-compliance/result :mex-market-entry-compliance/checkedAt])
+    (:invariant "Every AuditLedgerEntry must have immutable=true; no action may modify an existing ledger entry's fields.")
+    (:meaning "Guarantees that the audit ledger is append-only and entries cannot be modified or deleted."))
+
+  (class :mex-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mex-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mex-market-entry-compliance/entityId)
+    (:required [:mex-market-entry-compliance/entityId :mex-market-entry-compliance/eventType :mex-market-entry-compliance/actorId :mex-market-entry-compliance/occurredAt :mex-market-entry-compliance/payloadHash :mex-market-entry-compliance/immutable])
+    (:invariant "For any MarketEntryRegistry, the sequenceOrder of its linked MarketEntryPhases must be strictly increasing, and no phase may be completed be")
+    (:meaning "Enforces that market-entry phases follow the defined StateGraph order and cannot be skipped or executed out of sequence."))
+
+  (class :mex-market-entry-compliance/MarketEntryRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:mex-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mex-market-entry-compliance/entityId)
+    (:required [:mex-market-entry-compliance/entityId :mex-market-entry-compliance/applicationId :mex-market-entry-compliance/currentPhase :mex-market-entry-compliance/overallStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registry record tracking a market-entry application through the compliance pipeline, linking to phases, governor checks, and audit entries."))
+
+  (relation :mex-market-entry-compliance/statuteCatalogToCultureCatalog
+    (:from :mex-market-entry-compliance/StatuteCatalogEntry)
+    (:to :mex-market-entry-compliance/CultureCatalogEntry)
+    (:foreign-key :mex-market-entry-compliance/entityId))
+
+  (relation :mex-market-entry-compliance/marketEntryRegistryHasPhase
+    (:from :mex-market-entry-compliance/MarketEntryRegistry)
+    (:to :mex-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :mex-market-entry-compliance/entityId))
+
+  (relation :mex-market-entry-compliance/marketEntryRegistryHasGovernorCheck
+    (:from :mex-market-entry-compliance/MarketEntryRegistry)
+    (:to :mex-market-entry-compliance/GovernorCheck)
+    (:foreign-key :mex-market-entry-compliance/entityId))
+
+  (relation :mex-market-entry-compliance/marketEntryRegistryHasAuditEntry
+    (:from :mex-market-entry-compliance/MarketEntryRegistry)
+    (:to :mex-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :mex-market-entry-compliance/entityId))
+
+  (relation :mex-market-entry-compliance/governorCheckReferencesStatute
+    (:from :mex-market-entry-compliance/GovernorCheck)
+    (:to :mex-market-entry-compliance/StatuteCatalogEntry)
+    (:foreign-key :mex-market-entry-compliance/entityId))
+
+  (action :mex-market-entry-compliance/register-market-entry-application
+    (:target :mex-market-entry-compliance/MarketEntryRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new market-entry registry record and initiate the compliance StateGraph pipeline at the intake phase."))
+
+  (action :mex-market-entry-compliance/advance-market-entry-phase
+    (:target :mex-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a market-entry application to the next phase in the StateGraph, recording the transition in the audit ledger."))
+
+  (action :mex-market-entry-compliance/execute-governor-check
+    (:target :mex-market-entry-compliance/GovernorCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a specific governor check against a market-entry application and record the pass/fail result with priority ordering."))
+
+  (action :mex-market-entry-compliance/append-audit-ledger-entry
+    (:target :mex-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the compliance audit ledger, capturing state transitions, decisions, or approval events."))
+
+  (action :mex-market-entry-compliance/verify-statute-source-provenance
+    (:target :mex-market-entry-compliance/StatuteCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify that a statute catalog entry's source URL was actually fetched and read, updating the retrievedAt timestamp and confirming the summary matches the source."))
+
+)
