@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CultureCatalogEntry } from './CultureCatalogEntry.js';
-import type { GovernorCheck } from './GovernorCheck.js';
+import type { Iso3166MexSchemeEntry } from './Iso3166MexSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteCatalogEntry {
+export namespace Iso3166MexReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3Code'
-    | 'retrievedAt'
-    | 'rfcStatus'
-    | 'sourceUrl'
-    | 'statuteTitle'
-    | 'summaryText'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly referencingGovernorChecks: $SingleLinkAccessor<GovernorCheck>;
-    readonly relatedCultureEntries: CultureCatalogEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166MexSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +58,6 @@ export namespace StatuteCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,39 +70,39 @@ export namespace StatuteCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RfcStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rfcStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RootCid'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statuteTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryText'
+     *   display name: 'StorageBackend'
      */
-    readonly summaryText: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace StatuteCatalogEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteCatalogEntry, StatuteCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MexReceipt, Iso3166MexReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteCatalogEntry.Props = keyof StatuteCatalogEntry.Props,
-  > = $Osdk.Instance<StatuteCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166MexReceipt.Props = keyof Iso3166MexReceipt.Props,
+  > = $Osdk.Instance<Iso3166MexReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteCatalogEntry.Props = keyof StatuteCatalogEntry.Props,
+    K extends keyof Iso3166MexReceipt.Props = keyof Iso3166MexReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166MexReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteCatalogEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166MexReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteCatalogEntry.ObjectSet;
-    props: StatuteCatalogEntry.Props;
-    linksType: StatuteCatalogEntry.Links;
-    strictProps: StatuteCatalogEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StatuteCatalogEntry';
-    description: 'A single sourced statute or regulation entry in the Mexico statute catalog, keyed by uppercase ISO3 country code, with a verified source URL and retrieval timestamp.';
-    displayName: 'Statute Catalog Entry';
+    objectSet: Iso3166MexReceipt.ObjectSet;
+    props: Iso3166MexReceipt.Props;
+    linksType: Iso3166MexReceipt.Links;
+    strictProps: Iso3166MexReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166MexReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-MEX.';
+    displayName: 'ISO3166-MEX Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingGovernorChecks: $ObjectMetadata.Link<GovernorCheck, false>;
-      relatedCultureEntries: $ObjectMetadata.Link<CultureCatalogEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166MexSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,12 +193,6 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,39 +205,39 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RfcStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      rfcStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RootCid'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteTitle'
+       *   display name: 'SchemeEntryId'
        */
-      statuteTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryText'
+       *   display name: 'StorageBackend'
        */
-      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface StatuteCatalogEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteCatalogEntry';
+    rid: 'ri.Iso3166MexReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteCatalogEntry = {
+export const Iso3166MexReceipt = {
   type: 'object',
-  apiName: 'StatuteCatalogEntry',
+  apiName: 'Iso3166MexReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteCatalogEntry',
+    rid: 'ri.Iso3166MexReceipt',
   },
-} satisfies StatuteCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as StatuteCatalogEntry;
+} satisfies Iso3166MexReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166MexReceipt;
